@@ -1,13 +1,16 @@
-import { test, expect, type Page } from '@playwright/test';
+import { test, expect, Page } from '@playwright/test';
 
 test('Verify button is clickable', async ({ page }) => {
   await page.goto('https://test-with-me-app.vercel.app/learning/web-elements/elements/checkbox');
-  await selectCheckboxByLabel('Apple','check', page);
+  await selectCheckboxByLabel('Fruits', 'Apple', 'check', page);
   await expect(page.getByText('Selected values: Apple')).toBeVisible(); 
+  await selectCheckboxByLabel( 'Fruits', 'Pear', 'check', page);
+  await expect(page.getByText('Selected values: Pear')).toBeVisible();
+
 });
 
-async function selectCheckboxByLabel(label: string, action: 'check' | 'uncheck', page: Page) {
-  let xpath = `//label[.//input[@type='checkbox' and normalize-space()='${label}']`;
+async function selectCheckboxByLabel(label: string, option: string, action: 'check' | 'uncheck', page: Page) {
+  let xpath = `//label[normalize-space()='${label}']/following::label[.//input[@type='checkbox'] and normalize-space()='${option}'][1]`;
   let checkboxLocator = page.locator(xpath);
   let classes = await checkboxLocator.getAttribute('class');
   let isChecked = ` ${classes} `.includes(' ant-checkbox-wrapper-checked ');
