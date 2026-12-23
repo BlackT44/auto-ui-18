@@ -6,10 +6,15 @@ test('Verify button is clickable', async ({ page }) => {
   await expect(page.getByText('Button Div button was clicked!')).toBeVisible();
 });
 
-async function clickButtonByLabel(label: string, page: Page) {
-  const divButtonXpath = `//div[@role='button' and normalize-space(text())='${label}']`;
-  const inputXpath = `//input[@type='button' and @value='${label}']`;
-  const buttonXpath = `//button[normalize-space(text())='${label}']`;
-  const xpath = `${divButtonXpath} | ${inputXpath} | ${buttonXpath}`;
+export async function clickButtonByLabel(label: string, page: Page) {
+  let divButtonXpath = `//div[@role='button' and normalize-space(text())='${label}']`;
+  let inputXpath = `//input[@type='button' and @value='${label}']`;
+  let buttonXpath = `//button[normalize-space()='${label}']`;
+  let xpath = `${divButtonXpath} | ${inputXpath} | ${buttonXpath}`;
   await page.locator(xpath).click();
+}
+
+export async function clickButtonByLabel2(label: string, page: Page) {
+  let buttonXpath = `//button[normalize-space()='${label}']`;
+  await page.locator(buttonXpath).click();
 }

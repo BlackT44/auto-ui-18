@@ -11,6 +11,7 @@ test('Verify button is clickable', async ({ page }) => {
 });
 
 async function selectRadioOptionByLabel(label: string, option: string, page: Page) {
-  let xpath =`` ;
+  let xpath =`//label[normalize-space()='${label}']` ;
   await page.locator(xpath).click();
   
+}
