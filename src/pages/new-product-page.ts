@@ -1,4 +1,4 @@
-import { expect, Page } from '@playwright/test';
+import { expect, Page, request } from '@playwright/test';
 import { CommonPage } from './common-page';
 
 export class NewProductPage extends CommonPage {
@@ -21,3 +21,4 @@ export class NewProductPage extends CommonPage {
         await this.page.locator(categoryButtonXpath).click();
     }
 }
+

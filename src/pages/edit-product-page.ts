@@ -24,10 +24,13 @@ let asid = cookies.find(obj=> obj.name == 'asid');
 let sid = cookies.find(obj=> obj.name == 'sid')
 let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
 let req = await request.newContext();
-await req.delete(`https://localhost3000/api/products/${productId}`, {
+await req.delete(`https://localhost3000/api/products`, {
   header:{
-    'cookies': requestCookie
-  }
+    'cookies': requestCookie, 
+    'Content-Type': application/json'
+
+  }, 
+  data: requestBody
   });
 }
 }
