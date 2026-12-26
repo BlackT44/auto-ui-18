@@ -9,4 +9,25 @@ export class EditProductPage extends NewProductPage {
     async onEditPage(productName: string) {
         await expect(this.page.getByText(`Editing ${productName}`, { exact: true })).toBeVisible();
     }
+
+    async getProductId(){
+        let url = this.page.url();
+        let urlPieces = url.split('/');
+        return urlPieces[urlPieces.lenght-1];
+        
+    }
+
+    async deleteProductByApi(){
+        let productId = await editProductPage.getProductId();
+let cookies = await page.context().cookies;
+let asid = cookies.find(obj=> obj.name == 'asid');
+let sid = cookies.find(obj=> obj.name == 'sid')
+let requestCookie = `asid=${asid?.value};sid=${sid?.value}`;
+let req = await request.newContext();
+await req.delete(`https://localhost3000/api/products/${productId}`, {
+  header:{
+    'cookies': requestCookie
+  }
+  });
+}
 }
