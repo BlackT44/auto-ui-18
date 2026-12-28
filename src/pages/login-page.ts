@@ -17,4 +17,3 @@ export class LoginPage extends CommonPage {
         await this.clickButtonByLabel('SIGN IN');
     }
 }
-
