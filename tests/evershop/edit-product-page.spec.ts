@@ -5,6 +5,7 @@ import { EditProductPage } from '../../src/pages/edit-product-page';
 import { LoginPage } from '../../src/pages/login-page';
 import { NewProductPage } from '../../src/pages/new-product-page';
 import { ProductsPage } from '../../src/pages/products-page';
+import { LOGIN_URL } from '../../src/pages/ultil/constant-ultils';
 
 let dashboardPage: DashboardPage;
 let editProductPage: EditProductPage;
@@ -19,7 +20,7 @@ test.beforeEach('Log in to the admin dashboard', async ({ }) => {
   newProductPage = new NewProductPage(page);
   productsPage = new ProductsPage(page);
 
-  await page.goto('http://localhost:3000/admin/login');
+  await page.goto(LOGIN_URL);
   await loginPage.onPage();
   await loginPage.login();
   await dashboardPage.onPage();
