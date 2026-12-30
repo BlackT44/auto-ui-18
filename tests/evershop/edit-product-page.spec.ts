@@ -13,7 +13,7 @@ test.beforeEach('Log in to the admin dashboard', async ({ page }) => {
   await ui.dashboardPage.onPage();
 });
 
-test('Verify product details and delete the created product', async () => {
+adminTest('Verify product details and delete the created product', async ( ui ) => {
   await ui.dashboardPage.selectMenuByLabel('New Product');
   await ui.newProductPage.onPage();
 

@@ -52,4 +52,13 @@ export abstract class CommonPage {
     async verifyNotificationMessage(message: string) {
         await expect(this.page.getByText(message, { exact: true })).toBeVisible();
     }
+
+       let getCookie(){
+        lett cookies = await this.page.context().cookies();
+        let asid = cookies.find(obj => obj.name === 'asid');
+        let sid = cookies.find(obj => obj.name === 'sid');
+
+       
+        return `asid=${asid.value};sid=${sid.value}`;
+  }
 }
